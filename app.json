@@ -1,16 +1,19 @@
 {
   "expo": {
-    "name": "oremi-leaderboard",
+    "name": "OREMI Skor",
     "slug": "oremi-leaderboard",
     "version": "1.0.0",
+    "platforms": ["android"],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "oremileaderboard",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.oremi.skor",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -28,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#741b2b",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }

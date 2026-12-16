@@ -43,3 +43,9 @@ example
 /android
 
 .env
+!.env.example
+
+# build outputs & local credentials
+*.apk
+*.aab
+credentials.json

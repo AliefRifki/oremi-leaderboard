@@ -9,6 +9,17 @@ Stack: Expo SDK 58 · React Native · TypeScript · Expo Router · NativeWind v4
 - Node.js LTS (22.x) dan npm
 - HP Android dengan aplikasi **Expo Go** (Play Store), atau Android Emulator
 
+## Environment
+
+Salin `.env.example` menjadi `.env`, lalu isi dari Supabase Dashboard → Project Settings → API Keys:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Hanya gunakan **publishable key**. Jangan pernah menaruh secret / `service_role` key di app — semua variabel `EXPO_PUBLIC_` ikut ter-bundle ke APK. Restart `npx expo start` setelah mengubah `.env`.
+
 ## Menjalankan
 
 ```bash

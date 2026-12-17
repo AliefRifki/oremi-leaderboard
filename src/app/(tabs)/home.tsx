@@ -1,6 +1,7 @@
-import { Link } from 'expo-router';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { ConnectionStatusCard } from '@/features/connection/components/connection-status-card';
 
 export default function HomeScreen() {
   return (
@@ -14,14 +15,14 @@ export default function HomeScreen() {
       </View>
 
       <View className="mx-4 gap-2 rounded-2xl border border-line bg-white p-5">
-        <Text className="text-base font-extrabold text-maroon">Phase 1 berhasil</Text>
+        <Text className="text-base font-extrabold text-maroon">Fondasi aplikasi</Text>
         <Text className="text-ink">
-          Expo Router, NativeWind, dan tab navigasi sudah berjalan. Fitur dibuat di fase berikutnya.
+          Expo Router, NativeWind, Supabase, dan TanStack Query sudah terpasang. Fitur dibuat di
+          fase berikutnya.
         </Text>
-        <Link href="/login" className="mt-2 font-bold text-maroon underline">
-          Buka halaman Login
-        </Link>
       </View>
+
+      <ConnectionStatusCard />
     </SafeAreaView>
   );
 }

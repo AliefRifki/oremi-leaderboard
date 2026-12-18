@@ -1,9 +1,12 @@
 {
   "expo": {
     "name": "OREMI Skor",
-    "slug": "oremi-leaderboard",
+    "owner": "oremi-expo",
+    "slug": "oremi",
     "version": "1.0.0",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "oremileaderboard",
@@ -47,6 +50,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a1c7c8c0-3fdc-4bbb-877d-4fe36f3ad5a9"
+      }
     }
   }
 }

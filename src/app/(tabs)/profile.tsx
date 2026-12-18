@@ -43,7 +43,8 @@ export default function ProfileScreen() {
         <Button label="Keluar" variant="outline" onPress={confirmSignOut} loading={signOut.isPending} />
       </View>
 
-      <ConnectionStatusCard />
+      {/* Diagnostic for development only; not shown in APK/AAB builds. */}
+      {__DEV__ ? <ConnectionStatusCard /> : null}
     </SafeAreaView>
   );
 }

@@ -11,6 +11,7 @@ export function useSubmitMatch() {
       queryClient.invalidateQueries({ queryKey: ['round-tables', tournamentId] });
       queryClient.invalidateQueries({ queryKey: ['table-detail', tournamentId] });
       queryClient.invalidateQueries({ queryKey: ['standings', tournamentId] });
+      queryClient.invalidateQueries({ queryKey: ['draw-status', tournamentId] });
     },
   });
 }

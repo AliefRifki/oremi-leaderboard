@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Colors } from '@/constants/theme';
 import { useConnectionStatus } from '@/features/connection/hooks/use-connection-status';
 
-/** Temporary diagnostic for Phase 2: shows whether the app can reach Supabase. */
+/** Development diagnostic (rendered only when __DEV__): shows whether the app can reach Supabase. */
 export function ConnectionStatusCard() {
   const { data, error, isPending, isFetching, refetch } = useConnectionStatus();
 

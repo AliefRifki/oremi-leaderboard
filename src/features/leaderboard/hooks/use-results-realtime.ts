@@ -22,6 +22,7 @@ export function useResultsRealtime(tournamentId: string | undefined) {
           queryClient.invalidateQueries({ queryKey: ['standings', tournamentId] });
           queryClient.invalidateQueries({ queryKey: ['round-tables', tournamentId] });
           queryClient.invalidateQueries({ queryKey: ['table-detail', tournamentId] });
+          queryClient.invalidateQueries({ queryKey: ['draw-status', tournamentId] });
         },
       )
       .subscribe();

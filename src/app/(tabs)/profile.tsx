@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { useSignOut } from '@/features/auth/hooks/use-sign-out';
+import { ConnectionStatusCard } from '@/features/connection/components/connection-status-card';
 import { getAuthErrorMessage } from '@/features/auth/services/auth-service';
 import { useAuthStore } from '@/stores/auth-store';
 
@@ -34,6 +35,8 @@ export default function ProfileScreen() {
         </View>
         <Button label="Keluar" variant="outline" onPress={confirmSignOut} loading={signOut.isPending} />
       </View>
+
+      <ConnectionStatusCard />
     </SafeAreaView>
   );
 }

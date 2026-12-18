@@ -9,9 +9,14 @@ export default function TabsLayout() {
       indicatorColor={Colors.line}
       iconColor={{ default: Colors.muted, selected: Colors.maroon }}
       labelStyle={{ default: { color: Colors.muted }, selected: { color: Colors.maroon } }}>
-      <NativeTabs.Trigger name="home">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon md="home" />
+      <NativeTabs.Trigger name="input">
+        <NativeTabs.Trigger.Label>Input</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="edit_note" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="leaderboard">
+        <NativeTabs.Trigger.Label>Leaderboard</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="leaderboard" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="profile">

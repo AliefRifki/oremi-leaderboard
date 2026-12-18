@@ -7,12 +7,6 @@ export type ConnectionStatus = {
   checkedAt: Date;
 };
 
-// A table that intentionally does not exist. PostgREST answers PGRST205 ("table not found")
-// only after the API key was accepted and the database schema cache was read, which proves the
-// Data API and Postgres are reachable without needing any real table yet.
-const PROBE_TABLE = '__connection_probe__';
-const TABLE_NOT_FOUND = 'PGRST205';
-
 async function checkAuth(): Promise<void> {
   const response = await fetch(`${env.EXPO_PUBLIC_SUPABASE_URL}/auth/v1/health`, {
     headers: { apikey: env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY },
@@ -23,8 +17,9 @@ async function checkAuth(): Promise<void> {
 }
 
 async function checkDatabase(): Promise<void> {
-  const { error } = await supabase.from(PROBE_TABLE).select('*').limit(1);
-  if (error && error.code !== TABLE_NOT_FOUND) {
+  // Signed-in users always have SELECT on tournaments; RLS may return no rows, but never an error.
+  const { error } = await supabase.from('tournaments').select('id').limit(1);
+  if (error) {
     throw new Error(`Database check failed: ${error.message}`);
   }
 }

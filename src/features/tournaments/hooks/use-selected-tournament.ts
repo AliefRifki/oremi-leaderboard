@@ -14,3 +14,8 @@ export function useSelectedTournament() {
   const selected = tournaments.data?.find((t) => t.id === selectedId) ?? tournaments.data?.[0];
   return { ...tournaments, selected };
 }
+
+export function useTournament(id: string) {
+  const tournaments = useTournaments();
+  return { ...tournaments, tournament: tournaments.data?.find((t) => t.id === id) };
+}

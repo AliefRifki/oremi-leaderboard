@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { useAuthListener } from '@/features/auth/hooks/use-auth-listener';
+import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
 import { queryClient } from '@/lib/query-client';
 import { useAuthStore } from '@/stores/auth-store';
 
@@ -17,7 +18,6 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   useAuthListener();
   const isInitialized = useAuthStore((state) => state.isInitialized);
-  const isSignedIn = useAuthStore((state) => state.session !== null);
 
   useEffect(() => {
     if (isInitialized) SplashScreen.hide();
@@ -26,15 +26,28 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
-        {/* Client-side guards only decide which screens show; data access is enforced by RLS. */}
-        <Stack.Protected guard={isSignedIn} redirectTo="(auth)">
-          <Stack.Screen name="(tabs)" />
-        </Stack.Protected>
-        <Stack.Protected guard={!isSignedIn} redirectTo="(tabs)">
-          <Stack.Screen name="(auth)" />
-        </Stack.Protected>
-      </Stack>
+      <RootNavigator />
     </QueryClientProvider>
+  );
+}
+
+/** Separate component so it can use queries (it renders inside QueryClientProvider). */
+function RootNavigator() {
+  const isSignedIn = useAuthStore((state) => state.session !== null);
+  const isAdmin = useMyProfile().data?.role === 'admin';
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      {/* Client-side guards only decide which screens show; data access is enforced by RLS. */}
+      <Stack.Protected guard={isSignedIn} redirectTo="(auth)">
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+      <Stack.Protected guard={isSignedIn && isAdmin} redirectTo="(tabs)">
+        <Stack.Screen name="admin" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isSignedIn} redirectTo="(tabs)">
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+    </Stack>
   );
 }

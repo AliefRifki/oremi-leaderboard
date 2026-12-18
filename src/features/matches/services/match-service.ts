@@ -3,6 +3,7 @@ import { File } from 'expo-file-system';
 import type { MatchFormValues, MatchPhoto, Seat } from '@/features/matches/types/match-form';
 import { MAX_PHOTO_BYTES } from '@/features/matches/types/match-form';
 import { supabase } from '@/lib/supabase';
+import { AppError, getDatabaseErrorMessage } from '@/utils/database-error';
 
 export type RoundTable = { tableNo: number; submitted: boolean };
 
@@ -15,7 +16,13 @@ export type SubmitMatchInput = MatchFormValues & { tournamentId: string; round: 
 /** Tables drawn for a round, with whether their result is already in. */
 export async function getRoundTables(tournamentId: string, round: number): Promise<RoundTable[]> {
   const [seatings, matches] = await Promise.all([
-    supabase.from('seatings').select('table_no').eq('tournament_id', tournamentId).eq('round_no', round),
+    // One row per table: every drawn table has exactly one diamond seat.
+    supabase
+      .from('seatings')
+      .select('table_no')
+      .eq('tournament_id', tournamentId)
+      .eq('round_no', round)
+      .eq('seat', 'diamond'),
     supabase.from('matches').select('table_no').eq('tournament_id', tournamentId).eq('round_no', round),
   ]);
   if (seatings.error) throw seatings.error;
@@ -67,7 +74,7 @@ const EXTENSIONS: Record<MatchPhoto['mimeType'], string> = {
 export async function submitMatch({ tournamentId, round, table, results, photo }: SubmitMatchInput) {
   const bytes = await new File(photo.uri).bytes();
   if (bytes.byteLength > MAX_PHOTO_BYTES) {
-    throw new MatchError('Ukuran foto maksimal 5 MB. Ambil ulang dengan resolusi lebih kecil.');
+    throw new AppError('Ukuran foto maksimal 5 MB. Ambil ulang dengan resolusi lebih kecil.');
   }
 
   // Unique name: a failed submit can be retried without colliding with the earlier upload.
@@ -77,7 +84,7 @@ export async function submitMatch({ tournamentId, round, table, results, photo }
   const upload = await supabase.storage
     .from('match-photos')
     .upload(path, bytes, { contentType: photo.mimeType, upsert: false });
-  if (upload.error) throw new MatchError('Gagal mengunggah foto. Periksa koneksi lalu coba lagi.');
+  if (upload.error) throw new AppError('Gagal mengunggah foto. Periksa koneksi lalu coba lagi.');
 
   const { data, error } = await supabase.rpc('submit_match', {
     p_tournament_id: tournamentId,
@@ -95,21 +102,6 @@ export async function submitMatch({ tournamentId, round, table, results, photo }
   return data;
 }
 
-/** An error whose message is already written for the referee. */
-export class MatchError extends Error {}
-
-// Messages raised by submit_match/draw_round are already in Indonesian and safe to show.
-const DATABASE_MESSAGE_CODES = new Set(['22023', '42501', '55000', 'P0002']);
-
 export function getMatchErrorMessage(error: unknown): string {
-  if (error instanceof MatchError) return error.message;
-  if (typeof error === 'object' && error !== null && 'code' in error && 'message' in error) {
-    const { code, message } = error as { code: string; message: string };
-    if (code === '23505') return 'Hasil meja ini sudah pernah dikirim.';
-    if (DATABASE_MESSAGE_CODES.has(code)) return message;
-  }
-  if (error instanceof Error && /network/i.test(error.message)) {
-    return 'Tidak dapat terhubung ke server. Periksa koneksi internet.';
-  }
-  return 'Terjadi kesalahan. Coba lagi.';
+  return getDatabaseErrorMessage(error, { '23505': 'Hasil meja ini sudah pernah dikirim.' });
 }
